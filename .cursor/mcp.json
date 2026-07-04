@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "godot": {
+      "command": "node",
+      "args": ["C:\\mcp\\godot-mcp\\build\\index.js"],
+      "env": {
+        "GODOT_PATH": "D:\\Godot\\Godot_v4.6.3-stable_win64.exe",
+        "DEBUG": "true"
+      }
+    }
+  }
+}

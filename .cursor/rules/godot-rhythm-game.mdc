@@ -1,0 +1,41 @@
+---
+description: Godot 4.6 rhythm game — GDScript, audio sync, and scene conventions
+globs: "**/*.{gd,tscn,gdshader}"
+alwaysApply: false
+---
+
+# Synthwave Rhythm Game — Godot 4.6+
+
+## Engine
+
+- Target **Godot 4.6+** only. Never use Godot 3 APIs (`yield`, `instance()`, `KinematicBody`, etc.).
+- Use `await`, `@export`, typed signals, and **strict static typing** on all variables, parameters, and return types.
+- Prefer `CharacterBody2D` / `Node2D` over deprecated 3.x nodes.
+
+## Audio timing (human-reviewed core)
+
+- Song clock must use `AudioServer.get_time_since_last_mix()` minus output latency — not `get_playback_position()` alone.
+- Schedule note spawn/judgement against the **audio mix clock**, not `_process` delta or frame count.
+- Do not mix frame-based and audio-based timing in the same judgement path.
+
+```gdscript
+var song_time_ms: float = AudioServer.get_time_since_last_mix() * 1000.0
+var latency_ms: float = AudioServer.get_output_latency() * 1000.0
+var compensated_ms: float = song_time_ms - latency_ms
+```
+
+## Input judgement
+
+- Implement tap / hold / release as explicit state machines; do not collapse hold notes into tap logic.
+- Judgement windows (Perfect / Good / Miss) must be symmetric and defined in milliseconds from the audio clock.
+
+## Scenes & scripts
+
+- One primary script per scene; use `@onready` for node refs, `%UniqueNames` for autoload-style lookups.
+- Autoloads for shared state only (`AudioClock`, `ChartLoader`, `ScoreManager`).
+- Keep chart data (JSON/custom) separate from scene `.tscn` files.
+
+## AI guardrails
+
+- Double-check any `AudioStreamPlayer`, `AudioServer`, or DSP-related code before accepting generated output.
+- When unsure about an API, prefer Godot 4.6 docs over training-data assumptions.

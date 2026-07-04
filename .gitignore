@@ -1,0 +1,8 @@
+# Godot 4+ engine cache (must never be versioned, PRD_P00 AC-0.4)
+.godot/
+/android/
+
+# Editor / OS local files
+.vscode/
+.DS_Store
+Thumbs.db
